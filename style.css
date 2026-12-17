@@ -74,7 +74,6 @@ body{font-family:"Arial Black",Arial,sans-serif;--ink:#091b1a}
 #sigil img{width:100%;height:100%;border-radius:5px}
 #sigil:after,#sigil:before{content:'';position:absolute;top:48%;right:105%;width:7vh;height:1px;background:linear-gradient(90deg,transparent,#f8d88c)}
 #sigil:after{left:105%;transform:scaleX(-1)}
-[data-state=play] #sigil,[data-state=loading] #sigil,[data-state=entry] #sigil{display:none}
 #launch{bottom:max(4vh,var(--bottom));gap:1.65vh}
 #launch p{font-size:clamp(17px,2.7vh,30px);letter-spacing:.015em}
 p b{color:#ffdc76}
@@ -85,7 +84,6 @@ p b{color:#ffdc76}
 .coin{box-shadow:0 0 12px #ffbf4577;border:1px solid #ffe496;overflow:hidden;width:2em;height:2em}.coin img{width:125%;height:125%;object-fit:cover}
 #track,#gap{color:#fff3d4}#gap div,#track div{border-color:#d1b986}
 #stick{border-color:#f8da9f;background:#1025229e}#knob{background:radial-gradient(ellipse at 40% 27%,#f2ffff,#92e8ca 55%,#397561 70%,#1d4b44)}
-#shout{font-size:clamp(15px,2.7vmin,26px);box-shadow:0 5px 0 var(--ink),0 0 0 2px #f4d38b,inset 0 3px 0 #fffabd}
 #gate strong,#title{color:#ffdc72;letter-spacing:-.043em;font-size:min(11.9vh,14vw);font-weight:1000;font-style:italic;paint-order:stroke;-webkit-text-stroke:.105em #121917;text-shadow:0 .06em #b9560a,0 .12em #061312,0 .15em .35em #03201a80}
 [data-state=entry] #gate{display:grid;place-items:center;overflow:hidden}
 #gate strong{animation:slam 1.53s both}
@@ -99,9 +97,7 @@ p b{color:#ffdc76}
 @media(max-aspect-ratio:9/10){.logo{top:14%;width:95vw}#sigil{top:var(--top);width:13vw}#launch{bottom:max(6vh,var(--bottom))}#sigil:after,#sigil:before{width:8vw}#track{left:47%;width:34vw}#best{padding:0 .7em;gap:.22em}#trackname{font-size:13px}.tools{gap:5px}#actions{bottom:max(5vh,var(--bottom))}}
 @media(max-height:550px){#sigil{width:9vh;min-width:31px}.logo{width:61vh;top:12%}#launch,#actions{gap:1.5vh;bottom:3vh}.main,#again{height:12vh;min-width:178px;font-size:5.1vh;border-radius:12px}#again{font-size:3.8vh}#trackname{font-size:3vh}#home{padding:2px 9px}#stick,#shout{width:min(22vh,90px);font-size:3.3vh}#title{font-size:11vh}.hint{padding-top:3px}#launch p,#stats{font-size:4vh}}
 @media(prefers-reduced-motion:reduce){.logo{animation:none}}
-[data-state=play] #sigil{display:block;width:clamp(35px,5.9vh,58px);top:var(--top);left:calc(50% - min(16vw,180px) - 4.8vh)}
-[data-state=play] #sigil:before,[data-state=play] #sigil:after{display:none}
-@media (max-width:680px){[data-state=play] #sigil{width:37px;top:calc(var(--top) + 52px);left:calc(var(--pad) + 29px)}}
 @media (max-width:345px){#best{font-size:10px}.round{height:38px}#count{font-size:10px}#track{width:31vw;left:45%}#stick,#shout{width:90px}#gap{font-size:11px}}
 @media (max-height:430px){.logo{top:12%;width:59vh}#trackname{font-size:3vh}}
 
+body:not([data-state="win"]) #sigil{display:none}

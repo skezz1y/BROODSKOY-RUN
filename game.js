@@ -26,7 +26,7 @@ function unlock(){
   try{
    audio=new AudioEngine();
    master=audio.createGain();master.connect(audio.destination);
-   for(const name of ['dash','brudskoe','start','slam']){
+   for(const name of ['golda','brudskoe','start','slam']){
     fetch(asset(name+'.mp3')).then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b))
      .then(buf=>{sounds[name]=buf}).catch(()=>{/* Native media handles unsupported decoders. */});
    }
@@ -140,8 +140,8 @@ function burst(label,color){
  $('fx').replaceChildren(txt);txt.onanimationend=()=>txt.remove();
 }
 function shout(){
- if(s.mode!=='play'||s.cool>0)return;
- unlock();lastShout=s.age;if(s.cool>0)return;play('dash');burst('РЫВОК!','#8cffe1');
+ if(s.mode!=='play'||s.age-lastShout<.52)return;
+ unlock();lastShout=s.age;play('golda');burst('ГОЛДА!');
  if(s.cool<=0){s.boost=1.08;s.cool=3.6;s.gap=Math.min(3.55,s.gap+1.12);s.hit=0;tone(140,920,.38,.07,'triangle')}
 }
 $('shout').onpointerdown=e=>{
